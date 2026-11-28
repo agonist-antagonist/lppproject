@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1439" height="2048" viewBox="0 0 1439 2048">
+  <image href="IMG_2339.jpg" xlink:href="IMG_2339.jpg" width="1439" height="2048" preserveAspectRatio="none"/>
+  <g aria-label="Updated charge">
+    <polygon points="680,922 1205,900 1208,975 690,999" fill="#fff"/>
+    <g transform="rotate(-2.8 944 944)" fill="#111" font-family="Arial Narrow, Arial, sans-serif" font-size="38" font-weight="900" text-anchor="end">
+      <text x="1193" y="944">Charge ¥2,000+1drink</text>
+      <text x="1193" y="980">(Under22 ¥1,000)</text>
+    </g>
+  </g>
+  <g aria-label="baptisma">
+    <polygon points="243,1191 470,1177 474,1233 247,1247" fill="#fff"/>
+    <text x="253" y="1232" transform="rotate(-3 360 1217)" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="900">baptisma</text>
+  </g>
+</svg>
