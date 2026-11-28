@@ -95,3 +95,11 @@ object-fit: cover;
     background: rgb(7, 51, 245);
     padding: 15px 20px 12px;
 }
+
+.countdown{
+    margin: -10px 0 20px;
+    color: whitesmoke;
+    font-family: monospace;
+    font-size: 24px;
+    letter-spacing: .12em;
+}
