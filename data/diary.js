@@ -30,7 +30,7 @@ window.LPPP_DIARY = {
       "date": "",
       "year": "2026",
       "title": "miro9",
-      "text": "2023年7月、和歌山から新潟へ向かう道中の記憶。",
+      "text": "",
       "artist": "",
       "audio": "assets/pc32/media/audio/previews/PC32-A-009-preview-45s.mp3",
       "artwork": "assets/pc32/media/images/backgrounds/alone-flower.jpg",
