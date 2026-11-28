@@ -9,14 +9,18 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
     <script src="data/catalog.js"></script>
     <script src="assets/js/site.js"></script>
     <style>
-        .countdown { display:block; width:100%; margin:-10px 0 20px; text-align:center; color:whitesmoke; font-family:'Orbitron','OCR A Std','Eurostile','Bank Gothic','Courier New',monospace; font-size:clamp(22px,3vw,32px); font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.12em; line-height:1.25; text-decoration:none; white-space:nowrap; }
-        .countdown:hover,.countdown:focus-visible { color:#fff; text-decoration:underline; text-underline-offset:.18em; }
+        .countdown { display:flex; align-items:center; justify-content:center; gap:clamp(2px,.35vw,5px); width:max-content; max-width:calc(100% - 20px); box-sizing:border-box; margin:-10px auto 20px; padding:6px 10px 4px; background:#b2b8a3; color:#10120e; border:2px solid #e6e8df; border-radius:10px; box-shadow:inset 0 0 0 1px #747a69,inset 0 -2px 5px #626756; line-height:1; text-decoration:none; white-space:nowrap; }
+        .countdown:hover { background:#c1c7b3; }
+        .countdown:focus-visible { outline:2px solid whitesmoke; outline-offset:3px; }
+        .countdown-digit { display:block; height:clamp(34px,6.5vw,60px); width:auto; overflow:visible; flex:none; }
+        .countdown-digit .on { fill:#090b08; }
+        .countdown-digit .off { fill:#565c4f; opacity:.13; }
+        .countdown-colon { display:flex; height:clamp(34px,6.5vw,60px); flex-direction:column; justify-content:space-evenly; padding:0 1px; box-sizing:border-box; }
+        .countdown-colon i { display:block; width:clamp(4px,.6vw,6px); height:clamp(4px,.6vw,6px); border-radius:50%; background:#090b08; }
+        @media (max-width:420px) { .countdown-digit,.countdown-colon { height:clamp(28px,10vw,38px); } }
     </style>
 </head>
 <body data-page="home">
@@ -67,12 +71,24 @@
 (() => {
     const target = new Date('2026-12-05T17:30:00+09:00').getTime();
     const display = document.getElementById('event-countdown');
+    const shape = {
+        a:'16,2 84,2 90,10 84,18 16,18 10,10', b:'86,10 94,18 94,65 86,74 78,66 78,21',
+        c:'86,78 94,86 94,132 86,140 78,132 78,88', d:'16,132 84,132 90,140 84,148 16,148 10,140',
+        e:'14,78 22,86 22,132 14,140 6,132 6,86', f:'14,10 22,18 22,66 14,74 6,66 6,18',
+        g:'16,73 84,73 90,80 84,87 16,87 10,80'
+    };
+    const active = ['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
+    const digit = value => '<svg class="countdown-digit" viewBox="0 0 100 150" aria-hidden="true">' +
+        Object.keys(shape).map(segment => '<polygon class="' + (active[Number(value)].includes(segment) ? 'on' : 'off') + '" points="' + shape[segment] + '"></polygon>').join('') +
+        '</svg>';
+    const separator = '<span class="countdown-colon" aria-hidden="true"><i></i><i></i></span>';
     const update = () => {
         const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
         const hours = String(Math.floor(seconds / 3600)).padStart(2, '0');
         const minutes = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
         const remainingSeconds = String(seconds % 60).padStart(2, '0');
-        display.textContent = hours + ':' + minutes + ':' + remainingSeconds;
+        display.innerHTML = [...hours].map(digit).join('') + separator + [...minutes].map(digit).join('') + separator + [...remainingSeconds].map(digit).join('');
+        display.setAttribute('aria-label', 'Countdown to December 5, 2026 at 17:30 JST — ' + hours + ':' + minutes + ':' + remainingSeconds + ' remaining; open Information');
     };
     update();
     window.setInterval(update, 1000);
