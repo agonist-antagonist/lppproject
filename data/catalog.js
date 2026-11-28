@@ -680,7 +680,8 @@ window.LPPP_CATALOG = {
       "number": "6",
       "title": "",
       "loopId": "genkakufish",
-      "visibility": "public"
+      "visibility": "public",
+      "externalURL": "img/encyclopedie.jpg"
     },
     {
       "id": "room-7",
@@ -1269,7 +1270,8 @@ window.LPPP_CATALOG = {
       "number": "84",
       "title": "",
       "loopId": "genkakufish",
-      "visibility": "public"
+      "visibility": "public",
+      "externalURL": "https://youtu.be/2Ks4v0FuRPk?si=6NAI8x2Hp5iyDbsD"
     },
     {
       "id": "room-85",
