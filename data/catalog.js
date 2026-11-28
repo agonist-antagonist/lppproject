@@ -681,7 +681,7 @@ window.LPPP_CATALOG = {
       "title": "",
       "loopId": "genkakufish",
       "visibility": "public",
-      "externalURL": "img/encyclopedie.jpg"
+      "externalURL": "text/img/encyclopedie.jpg"
     },
     {
       "id": "room-7",
