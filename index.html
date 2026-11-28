@@ -61,4 +61,20 @@
         </div>
     </div>
 </div>
-
+<script>
+(() => {
+    const target = new Date('2026-12-05T17:30:00+09:00').getTime();
+    const display = document.getElementById('event-countdown');
+    const update = () => {
+        const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        const hours = String(Math.floor(seconds / 3600)).padStart(2, '0');
+        const minutes = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+        const remainingSeconds = String(seconds % 60).padStart(2, '0');
+        display.textContent = hours + ':' + minutes + ':' + remainingSeconds;
+    };
+    update();
+    window.setInterval(update, 1000);
+})();
+</script>
+</body>
+</html>
