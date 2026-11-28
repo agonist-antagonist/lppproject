@@ -1,0 +1,32 @@
+@charset "UTF-8";
+html { min-height:100%; background:#050505; color:#f4f4f4; }
+body.exhibition-page { position:relative; min-height:100vh; margin:0; color:#f4f4f4; background:#050505 url("../img/exhibition-bg.jpg") center top / cover fixed no-repeat; font:17px/1.8 "Times New Roman", "Noto Serif JP", "Yu Mincho", serif; }
+body.exhibition-page::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(180deg,rgba(0,0,0,.52),rgba(0,0,0,.72) 48%,rgba(0,0,0,.82)); pointer-events:none; }
+.exhibition-shell { position:relative; z-index:1; width:min(920px,calc(100% - 32px)); margin:0 auto; padding:14px 0 72px; }
+.exhibition-nav { display:flex; justify-content:space-between; gap:18px; font:14px/1.4 "Times New Roman",serif; }
+.exhibition-nav a { color:#fff; text-underline-offset:3px; }
+.exhibition-header { padding:clamp(42px,8vw,90px) 0 30px; }
+.exhibition-header h1 { font:400 clamp(38px,8vw,88px)/.98 "Times New Roman",serif; letter-spacing:-.055em; }
+.exhibition-date,.exhibition-place { font:16px/1.5 "Times New Roman",serif; letter-spacing:.04em; }
+.exhibition-date { margin-top:17px; }
+.exhibition-film { margin:0 0 clamp(32px,6vw,58px); background:#000; line-height:0; }
+.exhibition-film video { display:block; width:100%; max-height:70vh; aspect-ratio:1324 / 480; object-fit:cover; background:#000; }
+.exhibition-copy { padding:clamp(18px,4vw,36px); background:rgba(0,0,0,.78); border-left:1px solid rgba(255,255,255,.55); overflow-wrap:anywhere; }
+.exhibition-copy p { margin:0 0 1.2em; }
+.exhibition-copy .lead { font-size:1.08em; }
+.schedule { margin:2.4em 0; }
+.schedule h2 { margin-bottom:1em; font-size:1.12em; font-weight:400; }
+.schedule dl { border-top:1px solid rgba(255,255,255,.4); }
+.schedule dl > div { display:grid; grid-template-columns:minmax(6.5em, .32fr) 1fr; gap:12px; padding:.55em 0; border-bottom:1px solid rgba(255,255,255,.22); }
+.schedule dt { white-space:nowrap; }
+.schedule dd { margin:0; }
+.more-info { margin-top:2.2em !important; padding-top:1em; border-top:1px solid rgba(255,255,255,.4); }
+.more-info a { color:#fff; text-underline-offset:3px; }
+@media(max-width:600px) {
+ body.exhibition-page { background-attachment:scroll; font-size:16px; }
+ .exhibition-shell { width:min(100% - 24px,920px); }
+ .exhibition-nav { font-size:13px; }
+ .exhibition-film video { aspect-ratio:4 / 3; object-fit:cover; }
+ .schedule dl > div { grid-template-columns:1fr; gap:0; padding:.65em 0; }
+}
+@media(prefers-reduced-motion:reduce) { .exhibition-film video { animation:none; } }
