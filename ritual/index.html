@@ -10,11 +10,22 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="../data/catalog.js"></script>
     <script src="../assets/js/site.js"></script>
+    <style>
+        .event-flyer { position:relative; width:100%; container-type:inline-size; }
+        .event-flyer > img { display:block; width:100%; height:auto; }
+        .flyer-charge { position:absolute; left:47.3%; top:44.0%; width:36.7%; height:3.8%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; padding-right:1.1%; background:#fff; color:#111; clip-path:polygon(0 29%,100% 0,100% 100%,1% 100%); transform:rotate(-2.8deg); transform-origin:center; font:900 2.63cqw/.96 'Arial Narrow',Arial,sans-serif; text-align:right; white-space:nowrap; }
+        .flyer-baptisma { position:absolute; left:17%; top:58.15%; width:16%; height:2.75%; box-sizing:border-box; display:flex; align-items:center; padding-left:.7%; background:#fff; color:#111; clip-path:polygon(0 25%,100% 0,100% 100%,2% 100%); transform:rotate(-3deg); transform-origin:center; font:900 2.92cqw/1 Arial,Helvetica,sans-serif; white-space:nowrap; }
+        @supports not (font-size:1cqw) { .flyer-charge{font-size:8px}.flyer-baptisma{font-size:9px} }
+    </style>
 </head>
 <body class="info-page">
     <main class="info">
         <header class="event">
-            <img src="img/event-flyer.svg" alt="Lonepsychopath Exhibition Opening GIG flyer">
+            <div class="event-flyer">
+                <img src="img/IMG_2339.jpg" alt="Lonepsychopath Exhibition Opening GIG flyer">
+                <div class="flyer-charge"><span>Charge ¥2,000+1drink</span><span>(Under22 ¥1,000)</span></div>
+                <div class="flyer-baptisma">baptisma</div>
+            </div>
             <div class="event-copy">
                 <p><time datetime="2026-12-05">2026/12/05(sat)</time></p>
                 <p>a****lmania as Lonepsychopath Exhibition<br>Opening GIG</p>
